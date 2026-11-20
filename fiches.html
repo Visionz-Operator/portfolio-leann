@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiches professionnelles — Leann Chanthalangsi</title>
+  <meta name="description" content="Portfolio de Leann Chanthalangsi, étudiante en BTS Communication.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Polices de secours si The Seasons / Nourd ne sont pas installées sur l'ordinateur -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+
+  <!-- ============ BARRE DE NAVIGATION (identique à la page d'accueil) ============ -->
+  <header class="nav">
+    <a href="index.html" class="nav__brand" aria-label="Retour à l'accueil">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="nav__name">Leann Chanthalangsi</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html#a-propos">À propos</a>
+      <a href="index.html#productions">Productions</a>
+      <a href="fiches.html" class="is-active" aria-current="page"><span class="long">Fiches professionnelles</span><span class="short">Fiches pro</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ FICHES PROFESSIONNELLES ============ -->
+    <section id="fiches" class="section section--auburn page-fiches">
+      <div class="wrap">
+        <h2 class="title title--light">Fiches professionnelles</h2>
+
+        <!--
+          Chaque carte ouvre sa fiche dans une nouvelle fenêtre : fiche-01.html, fiche-02.html, fiche-03.html.
+          Pour changer le titre d'une carte, modifie-le ici ET dans la page de la fiche.
+        -->
+        <div class="grid grid--fiches">
+          <a class="card card--fiche" href="fiche-01.html" target="_blank" rel="noopener">
+            <div class="card--fiche__img"><img src="images/fiche-01-maries.jpg" alt="" loading="lazy"></div>
+            <div class="card--fiche__body"><span class="card--fiche__num">Fiche 01</span>
+            <h3>Le mariage de Nathalie et Joseph</h3></div>
+          </a>
+          <a class="card card--fiche" href="fiche-02.html" target="_blank" rel="noopener">
+            <div class="card--fiche__img"><img src="images/fiche-02-visionz.jpg" alt="" loading="lazy"></div>
+            <div class="card--fiche__body"><span class="card--fiche__num">Fiche 02</span>
+            <h3>Visionz</h3></div>
+          </a>
+          <a class="card card--fiche" href="fiche-03.html" target="_blank" rel="noopener">
+            <div class="card--fiche__img card--fiche__img--empty"></div>
+            <div class="card--fiche__body"><span class="card--fiche__num">Fiche 03</span>
+            <h3>Titre à venir</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="logo logo--light" aria-hidden="true"></span>
+    <p>Leann Chanthalangsi · BTS Communication</p>
+  </footer>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>
