@@ -117,3 +117,47 @@ document.querySelectorAll('a[href]').forEach((link) => {
 });
 // retour avec le bouton « Précédent » : on réaffiche la page
 window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('is-leaving'); });
+
+// ---------- Agrandissement plein écran au clic sur un visuel ----------
+(function () {
+  const selector = '.project__media img:not(.video-card img), .fiche-page__img';
+  if (!document.querySelector(selector)) return;
+  const zoom = document.createElement('dialog');
+  zoom.className = 'zoom';
+  zoom.setAttribute('aria-label', 'Visuel en plein écran');
+  zoom.innerHTML = '<img class="zoom__img" alt="">'
+    + '<button class="zoom__btn zoom__close" aria-label="Fermer">×</button>'
+    + '<button class="zoom__btn zoom__prev" aria-label="Visuel précédent">‹</button>'
+    + '<button class="zoom__btn zoom__next" aria-label="Visuel suivant">›</button>'
+    + '<p class="zoom__count"></p>';
+  document.body.appendChild(zoom);
+  const big = zoom.querySelector('.zoom__img');
+  const count = zoom.querySelector('.zoom__count');
+  let group = [], index = 0;
+
+  function show(i) {
+    index = (i + group.length) % group.length;
+    big.src = group[index].currentSrc || group[index].src;
+    big.alt = group[index].alt;
+    const many = group.length > 1;
+    zoom.classList.toggle('zoom--many', many);
+    count.textContent = many ? (index + 1) + ' / ' + group.length : '';
+  }
+  document.querySelectorAll(selector).forEach((img) => {
+    img.addEventListener('click', () => {
+      const box = img.closest('.project__media');
+      group = box ? Array.from(box.querySelectorAll('img')) : [img];
+      show(group.indexOf(img));
+      zoom.showModal();
+    });
+  });
+  zoom.querySelector('.zoom__close').addEventListener('click', () => zoom.close());
+  zoom.querySelector('.zoom__prev').addEventListener('click', () => show(index - 1));
+  zoom.querySelector('.zoom__next').addEventListener('click', () => show(index + 1));
+  // clic à côté de l'image : on ferme
+  zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
+  zoom.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+})();

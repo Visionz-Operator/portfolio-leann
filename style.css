@@ -577,3 +577,290 @@ body.is-leaving main, body.is-leaving .footer { opacity: 0; transition: opacity 
   .timeline li:nth-child(n) .timeline__label::before { left: -30px; right: auto; }
   .timeline li.t--autre:nth-child(n) .timeline__label::before { left: -30px; }
 }
+
+/* =========================================================
+   CARTES POSÉES : visuels en grand, légèrement inclinés, avec ombre,
+   décalés en hauteur mais sans jamais se chevaucher
+   ========================================================= */
+.project__media--cartes { display: grid; gap: 40px; padding: 2% 2%; align-items: center; }
+.project__media--cartes img {
+  width: 100%; height: auto; max-height: 100%; object-fit: contain;
+  box-shadow: 0 18px 40px rgba(35, 9, 114, .22); border-radius: 3px;
+  transition: transform .35s ease;
+}
+.project__media--cartes img:nth-child(odd) { transform: rotate(-2.5deg); }
+.project__media--cartes img:nth-child(even) { transform: rotate(2deg); }
+.project__media--cartes img:hover { transform: rotate(0) scale(1.03); position: relative; z-index: 2; }
+
+/* Faire-part : recto en haut à gauche, verso en bas à droite */
+.project__media--fairepart { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px 0; }
+.project__media--fairepart img { width: 115%; max-width: none; }
+.project__media--fairepart img:first-child { grid-column: 1; grid-row: 1; align-self: start; }
+.project__media--fairepart img:last-child { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; }
+
+/* SOS Villages : affiche portrait et affiche paysage côte à côte */
+.project__media--sos.project__media--cartes { grid-template-columns: 0.9fr 1.1fr; }
+.project__media--sos.project__media--cartes img:first-child { align-self: start; margin-top: 4%; }
+.project__media--sos.project__media--cartes img:last-child { align-self: end; margin-bottom: 8%; }
+
+/* Le Cirkus : les deux pages côte à côte, en escalier */
+.project__media--cirkus { grid-template-columns: 1fr 1fr; }
+.project__media--cirkus img:first-child { align-self: start; }
+.project__media--cirkus img:last-child { align-self: end; }
+
+/* Noa : pochette recto et verso en haut, les deux macarons ronds dessous */
+.project__media--noa.project__media--cartes { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 28px 40px; align-content: center; }
+.project__media--noa.project__media--cartes img.noa-recto,
+.project__media--noa.project__media--cartes img.noa-verso { grid-row: auto; }
+.project__media--noa.project__media--cartes img:nth-child(3),
+.project__media--noa.project__media--cartes img:nth-child(4) { width: 52%; aspect-ratio: 1; border-radius: 50%; justify-self: center; }
+
+@media (max-width: 900px) {
+  .project__media--cartes { height: auto; gap: 20px; }
+  .project__media--fairepart, .project__media--sos.project__media--cartes { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .project__media--fairepart img { width: 100%; }
+  .project__media--fairepart img:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .project__media--cartes img:nth-child(n) { transform: none; margin: 0; }
+}
+
+/* =========================================================
+   TÉLÉPHONE / TABLETTE : un projet = image en pleine largeur, puis le texte dessous
+   (placé en dernier pour passer devant les réglages ordinateur ci-dessus)
+   ========================================================= */
+@media (max-width: 900px) {
+  .project { grid-template-columns: 1fr; height: auto; min-height: 0; gap: 20px; padding: 28px 0; }
+  .project__media { height: auto; }
+  .project__media img { height: auto; }
+  .project__info { justify-content: flex-start; }
+  .project__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .project__media--8 { grid-template-rows: none; }
+  .project__media--duo, .project__media--tesla, .project__media--cirkus.project__media--cartes { grid-template-columns: 1fr; }
+  .project__media--noa.project__media--cartes { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project__media--noa.project__media--cartes img:nth-child(3),
+  .project__media--noa.project__media--cartes img:nth-child(4) { width: 70%; }
+}
+
+/* Faire-part (v3) : plus grand, les cartes peuvent se toucher au coin sans cacher d'information */
+@media (min-width: 901px) {
+  .project__media--fairepart.project__media--cartes { display: block; position: relative; padding: 0; }
+  .project__media--fairepart.project__media--cartes img { position: absolute; width: 64%; max-width: none; height: auto; }
+  .project__media--fairepart.project__media--cartes img:first-child { top: 2%; left: 1%; z-index: 1; }
+  .project__media--fairepart.project__media--cartes img:last-child { bottom: 2%; right: 1%; z-index: 2; }
+}
+
+/* SOS Villages (v3) : affiche paysage plus grande ; elle touche seulement le bord droit
+   de l'affiche portrait (zone sans texte : photo et bandeau bleu vide) */
+@media (min-width: 901px) {
+  .project__media--sos.project__media--cartes { display: block; position: relative; padding: 0; }
+  .project__media--sos.project__media--cartes img { position: absolute; height: auto; max-height: none; margin: 0; }
+  .project__media--sos.project__media--cartes img:first-child { width: 38%; top: 42%; left: 1.5%; transform: translateY(-50%) rotate(-2.5deg); z-index: 1; }
+  .project__media--sos.project__media--cartes img:last-child { width: 62%; bottom: 4%; right: 0; z-index: 2; }
+  .project__media--sos.project__media--cartes img:first-child:hover { transform: translateY(-50%) scale(1.03); }
+}
+
+/* ---------- Agrandissement plein écran au clic ---------- */
+.project__media img, .fiche-page__img { cursor: zoom-in; }
+.zoom {
+  width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0;
+  background: transparent; overflow: hidden;
+}
+.zoom[open] { display: grid; place-items: center; }
+.zoom::backdrop { background: rgba(30, 4, 24, .92); }
+.zoom__img {
+  max-width: 92vw; max-height: 88vh; width: auto; height: auto; object-fit: contain;
+  border-radius: 3px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #fff;
+}
+.zoom__btn {
+  position: fixed; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--lavande); color: var(--auburn); font-size: 1.8rem; line-height: 1;
+  display: grid; place-items: center;
+}
+.zoom__btn:hover { background: var(--white); }
+.zoom__close { top: 16px; right: 16px; }
+.zoom__prev, .zoom__next { top: 50%; transform: translateY(-50%); display: none; }
+.zoom__prev { left: 16px; }
+.zoom__next { right: 16px; }
+.zoom--many .zoom__prev, .zoom--many .zoom__next { display: grid; }
+.zoom__count { position: fixed; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; color: var(--lavande); font-weight: 500; letter-spacing: .1em; }
+@media (max-width: 600px) {
+  .zoom__img { max-width: 100vw; max-height: 80vh; border-radius: 0; }
+  .zoom__prev, .zoom__next { top: auto; bottom: 8px; transform: none; }
+}
+
+/* LinkedIn : les trois posts posés côte à côte, en escalier, sans se cacher */
+.project__media--linkedin.project__media--cartes { grid-template-columns: 0.66fr 0.6fr 0.55fr; gap: 28px; padding: 1% 2%; }
+.project__media--linkedin.project__media--cartes img:nth-child(1) { align-self: start; margin-top: 6%; }
+.project__media--linkedin.project__media--cartes img:nth-child(2) { align-self: center; }
+.project__media--linkedin.project__media--cartes img:nth-child(3) { align-self: end; margin-bottom: 2%; }
+@media (min-width: 901px) {
+  .project--large { grid-template-columns: minmax(0, 3.4fr) minmax(220px, 1fr); }
+}
+@media (max-width: 900px) {
+  .project__media--linkedin.project__media--cartes { grid-template-columns: 1fr; }
+  .project__media--linkedin.project__media--cartes img:nth-child(n) { margin: 0; }
+}
+
+/* Visuel unique (Mois sans tabac, Red Bull, charte) : une grande carte posée, centrée */
+.project__media--solo.project__media--cartes { display: grid; place-items: center; padding: 2%; }
+.project__media--solo.project__media--cartes img {
+  width: auto; height: auto; max-width: 96%;
+  max-height: calc(100vh - var(--nav-h) - 90px);
+  transform: rotate(-1.5deg);
+}
+.project__media--solo.project__media--cartes img:hover { transform: rotate(0) scale(1.02); }
+
+/* Casa Livia : chaque objet devient une petite carte blanche posée */
+.project__media--8.project__media--cartes { gap: 14px; padding: 1%; align-items: stretch; }
+.project__media--8.project__media--cartes img {
+  width: 100%; height: 100%; max-height: none; object-fit: contain;
+  background: #fff; padding: 6px; mix-blend-mode: normal;
+}
+.project__media--8.project__media--cartes img:nth-child(3n+1) { transform: rotate(-1.5deg); }
+.project__media--8.project__media--cartes img:nth-child(3n+2) { transform: rotate(1deg); }
+.project__media--8.project__media--cartes img:nth-child(3n) { transform: rotate(-0.5deg); }
+.project__media--8.project__media--cartes img:hover { transform: rotate(0) scale(1.04); }
+
+@media (max-width: 900px) {
+  .project__media--solo.project__media--cartes img { max-height: none; max-width: 100%; width: 100%; transform: none; }
+  .project__media--8.project__media--cartes img { height: auto; transform: none; }
+}
+
+/* Casa Livia (v2) : fond transparent, ombre portée qui suit la forme de chaque objet */
+.project__media--8.project__media--cartes img {
+  background: transparent; padding: 0; box-shadow: none; border-radius: 0;
+  filter: drop-shadow(0 12px 16px rgba(35, 9, 114, .28));
+}
+
+/* Tesla : logo détouré avec ombre portée qui suit sa forme, photo posée à côté */
+.project__media--tesla.project__media--cartes { grid-template-columns: 0.8fr 1.2fr; gap: 40px; }
+.project__media--tesla.project__media--cartes img:first-child {
+  mix-blend-mode: normal; box-shadow: none; border-radius: 0;
+  filter: drop-shadow(0 14px 18px rgba(35, 9, 114, .3));
+}
+@media (max-width: 900px) { .project__media--tesla.project__media--cartes { grid-template-columns: 1fr; } }
+
+/* Casa Livia, image de marque : les pages de la charte graphique posées en planche
+   (couverture en grand, puis logo, couleurs, typographies, iconographie, règles, moodboard) */
+.project__media--charte.project__media--cartes {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 18px 22px; padding: 1% 2%; align-items: center;
+}
+.project__media--charte.project__media--cartes img { width: 100%; height: auto; max-height: 100%; }
+.project__media--charte.project__media--cartes img:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+@media (max-width: 900px) {
+  .project__media--charte.project__media--cartes { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; }
+  .project__media--charte.project__media--cartes img:first-child { grid-column: 1 / 3; grid-row: auto; }
+}
+
+/* Pastilles de couleur dans les infos d'un projet */
+.swatches { display: flex; flex-direction: column; gap: 4px; }
+.swatch { display: inline-flex; align-items: center; gap: 8px; }
+.swatch i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(67, 4, 44, .35); flex: none; }
+.swatches--grid { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 18px; }
+/* On Parle 2 Rap : logo un peu plus petit */
+@media (min-width: 901px) {
+  .project__media--solo.project__media--cartes img.smaller-solo { max-width: 70%; max-height: calc((100vh - var(--nav-h)) * .72); }
+}
+
+/* Vidéo YouTube intégrée */
+.project__media--embed { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 2%; }
+.video-embed {
+  width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - var(--nav-h) - 120px);
+  background: #000; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(35, 9, 114, .25);
+}
+.video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-link { font-weight: 500; font-size: .9rem; color: var(--indigo); }
+/* Vidéo : vignette cliquable qui ouvre YouTube */
+.video-card { position: relative; display: block; width: 100%; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(35, 9, 114, .25); transform: rotate(-1deg); transition: transform .35s ease; }
+.video-card:hover { transform: rotate(0) scale(1.02); }
+.video-card img { width: 100%; height: auto; display: block; cursor: pointer; }
+.video-card__play { position: absolute; right: 20px; bottom: 20px;
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; padding-left: 5px;
+  background: var(--lavande); color: var(--auburn); font-size: 1.6rem; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.video-card:hover .video-card__play { background: var(--white); }
+
+/* On Parle 2 Rap (réseaux sociaux) : le reel à gauche, le profil et le carrousel à droite */
+.project__media--op2r.project__media--cartes {
+  grid-template-columns: 34% repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto;
+  gap: 14px 14px; align-content: center; align-items: center; padding: 1% 2%;
+}
+.op-reel {
+  grid-column: 1; grid-row: 1 / 4; width: 100%; height: auto; max-height: calc(100vh - var(--nav-h) - 70px);
+  border-radius: 10px; background: #000; box-shadow: 0 18px 40px rgba(35, 9, 114, .25);
+  transform: rotate(-1.5deg); justify-self: center;
+}
+.project__media--op2r.project__media--cartes img.op-profil {
+  grid-column: 2 / 5; grid-row: 1; justify-self: center; width: auto; max-width: 100%; max-height: 190px;
+  border-radius: 10px; transform: rotate(1deg);
+}
+.project__media--op2r.project__media--cartes img.op-slide { width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .project__media--op2r.project__media--cartes { grid-template-columns: 1fr 1fr; }
+  .op-reel { grid-column: 1 / 3; grid-row: auto; max-height: 80vh; width: auto; max-width: 100%; transform: none; }
+  .project__media--op2r.project__media--cartes img.op-profil { grid-column: 1 / 3; grid-row: auto; max-height: none; }
+}
+.project__media--op2r.project__media--cartes { gap: 18px 24px; }
+.project__media--op2r.project__media--cartes img.op-slide:nth-child(odd) { transform: rotate(-1deg); }
+.project__media--op2r.project__media--cartes img.op-slide:nth-child(even) { transform: rotate(1deg); }
+.project__media--op2r.project__media--cartes img.op-slide:hover { transform: rotate(0) scale(1.04); }
+
+/* On Parle 2 Rap (v2) : ensemble centré ; reel + profil à gauche, carrousel plus grand à droite */
+.project__media--op2r { display: flex; align-items: center; justify-content: center; gap: 32px; padding: 1% 2%; }
+.op-left { flex: 0 0 27%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.op-left .op-reel { width: 100%; max-height: none; grid-row: auto; grid-column: auto; }
+.op-left .op-profil { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 14px 30px rgba(35, 9, 114, .22); transform: rotate(1deg); transition: transform .35s ease; }
+.op-slides { flex: 1 1 auto; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 22px; }
+.op-slides .op-slide {
+  width: calc((100% - 44px) / 3); height: auto; border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(35, 9, 114, .22); transition: transform .35s ease;
+}
+.op-slides .op-slide:nth-child(odd) { transform: rotate(-1deg); }
+.op-slides .op-slide:nth-child(even) { transform: rotate(1deg); }
+.op-slides .op-slide:hover, .op-left .op-profil:hover { transform: rotate(0) scale(1.04); position: relative; z-index: 2; }
+@media (max-width: 900px) {
+  .project__media--op2r { flex-direction: column; }
+  .op-left { flex: none; width: 75%; }
+  .op-slides .op-slide { width: calc((100% - 22px) / 2); transform: none; }
+}
+/* On Parle 2 Rap (v3) : profil Instagram plus grand */
+@media (min-width: 901px) {
+  .op-left { flex: 0 0 37%; }
+  .op-left .op-reel { width: auto; max-width: 100%; max-height: calc(100vh - var(--nav-h) - 300px); }
+  .op-left .op-profil { width: 100%; }
+}
+
+/* On Parle 2 Rap (v4) : deux lignes de même hauteur, centrées ; tout a la même taille de rangée */
+.project__media--op2r { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 1% 0; }
+.op-row { display: flex; justify-content: center; align-items: center; gap: 20px; }
+.op-row > .op-reel, .op-row > img {
+  height: min(17vw, 270px, 40vh); width: auto; max-width: none; flex: none;
+  border-radius: 6px; box-shadow: 0 16px 34px rgba(35, 9, 114, .24);
+  transition: transform .35s ease;
+}
+.op-row > .op-reel { background: #000; transform: rotate(-1deg); grid-row: auto; grid-column: auto; max-height: none; }
+.op-row > img:nth-child(odd) { transform: rotate(-1deg); }
+.op-row > img:nth-child(even) { transform: rotate(1deg); }
+.op-row > img:hover, .op-row > .op-reel:hover { transform: rotate(0) scale(1.04); position: relative; z-index: 2; }
+@media (max-width: 900px) {
+  .op-row { flex-wrap: wrap; gap: 12px; }
+  .op-row > .op-reel, .op-row > img { height: auto; width: calc(50% - 6px); transform: none; }
+  .op-row > .op-profil { width: 100%; }
+}
+
+/* On Parle 2 Rap (v5) : reel en grand sur toute la hauteur à gauche, profil + carrousel en deux lignes à droite */
+.project__media--op2r { --h: min(13.2vw, 240px, 38vh); flex-direction: row; gap: 24px; }
+.op-rows { display: flex; flex-direction: column; gap: 22px; align-items: center; }
+.op-row > img { height: var(--h); }
+.project__media--op2r > .op-reel {
+  height: calc(var(--h) * 2 + 22px); width: auto; max-width: none; flex: none;
+  border-radius: 8px; background: #000; box-shadow: 0 18px 40px rgba(35, 9, 114, .26);
+  transform: rotate(-1deg); transition: transform .35s ease;
+}
+.project__media--op2r > .op-reel:hover { transform: rotate(0) scale(1.02); }
+@media (max-width: 900px) {
+  .project__media--op2r { flex-direction: column; }
+  .project__media--op2r > .op-reel { height: auto; width: 75%; transform: none; }
+  .op-row > img { height: auto; }
+}
