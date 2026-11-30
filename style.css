@@ -891,3 +891,13 @@ body.is-leaving main, body.is-leaving .footer { opacity: 0; transition: opacity 
     width: max(49%, min(64%, calc((100vh - var(--nav-h) - 70px) * 0.47 * 1.41)));
   }
 }
+
+/* Vlogs : deux vignettes en escalier, chacune ouvre sa vidéo sur Google Drive */
+.project__media--vlogs { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 1% 2%; }
+.project__media--vlogs .video-card { width: min(72%, calc((100vh - var(--nav-h) - 100px) / 2 * 16 / 9)); }
+.project__media--vlogs .video-card:first-child { align-self: flex-start; transform: rotate(-1.5deg); }
+.project__media--vlogs .video-card:last-child { align-self: flex-end; transform: rotate(1.5deg); }
+.project__media--vlogs .video-card:hover { transform: rotate(0) scale(1.02); }
+@media (max-width: 900px) {
+  .project__media--vlogs .video-card { width: 100%; transform: none; }
+}
