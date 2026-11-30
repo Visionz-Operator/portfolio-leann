@@ -864,3 +864,22 @@ body.is-leaving main, body.is-leaving .footer { opacity: 0; transition: opacity 
   .project__media--op2r > .op-reel { height: auto; width: 75%; transform: none; }
   .op-row > img { height: auto; }
 }
+
+/* Safari (iPad / Mac) : les hauteurs en % dans une grille ne sont pas appliquées comme dans Chrome.
+   On borne donc chaque visuel par une hauteur calculée sur l'écran, pour qu'il reste dans sa case. */
+@media (min-width: 901px) {
+  .project__media--8.project__media--cartes { grid-template-rows: repeat(3, auto); align-content: center; }
+  .project__media--8.project__media--cartes img {
+    height: auto; max-height: calc((100vh - var(--nav-h) - 110px) / 3);
+    width: 100%; object-fit: contain;
+  }
+  .project__media--charte.project__media--cartes { grid-template-rows: repeat(4, auto); align-content: center; }
+  .project__media--charte.project__media--cartes img {
+    height: auto; max-height: calc((100vh - var(--nav-h) - 130px) / 4); object-fit: contain;
+  }
+  .project__media--charte.project__media--cartes img:first-child { max-height: calc((100vh - var(--nav-h) - 130px) / 2 + 18px); }
+}
+@media (min-width: 901px) {
+  .project__media--8.project__media--cartes img,
+  .project__media--charte.project__media--cartes img { width: auto; max-width: 100%; justify-self: center; }
+}
