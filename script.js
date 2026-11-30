@@ -7,14 +7,21 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('is-scrolled', window.scrollY > 10);
 }, { passive: true });
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle('is-active', a.dataset.section === entry.target.id));
+// bouton actif = section qui occupe le milieu de l'écran (calcul au défilement, fiable sur tous les navigateurs)
+const navSections = [...links].map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
+function updateActive() {
+  const mid = window.innerHeight * 0.45;
+  let current = null;
+  navSections.forEach((sec) => {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= mid && r.bottom > mid) current = sec.id;
   });
-}, { rootMargin: '-45% 0px -50% 0px' });
-
-document.querySelectorAll('section[id]').forEach((s) => observer.observe(s));
+  links.forEach((a) => a.classList.toggle('is-active', a.dataset.section === current));
+}
+window.addEventListener('scroll', updateActive, { passive: true });
+window.addEventListener('resize', updateActive);
+window.addEventListener('load', updateActive);
+updateActive();
 
 // ---------- Filtres des productions ----------
 const filters = document.querySelectorAll('.filter');
