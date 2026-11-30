@@ -883,3 +883,11 @@ body.is-leaving main, body.is-leaving .footer { opacity: 0; transition: opacity 
   .project__media--8.project__media--cartes img,
   .project__media--charte.project__media--cartes img { width: auto; max-width: 100%; justify-self: center; }
 }
+
+/* Faire-part (v4) : chaque carte fait au plus ~47 % de la hauteur de la zone, le verso ne cache plus le recto
+   (même sur un écran peu haut, comme un iPad ou un portable) */
+@media (min-width: 901px) {
+  .project__media--fairepart.project__media--cartes img {
+    width: max(49%, min(64%, calc((100vh - var(--nav-h) - 70px) * 0.47 * 1.41)));
+  }
+}
