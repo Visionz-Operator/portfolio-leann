@@ -1018,3 +1018,19 @@ a.fp-row:hover { box-shadow: none; }
   .fp-row__num { width: 64px; height: 64px; font-size: 1.9rem; }
   .fp-row { padding-left: 20px; }
 }
+
+/* Fiches (v6) : fond teinté par ligne, numéros simples, titre d'une seule couleur */
+.fp__head .fp__title-accent { color: var(--lavande); }
+.fp__list li { border-bottom: 0; margin-bottom: 18px; }
+.fp-row { border-radius: 6px; background: rgba(67, 4, 44, .09); }
+.fp__list li:nth-child(even) .fp-row { background: rgba(35, 9, 114, .10); }
+a.fp-row:hover { background: rgba(67, 4, 44, .15); }
+.fp-row::before { top: 0; bottom: 0; border-radius: 6px 0 0 6px; }
+.fp-row__num {
+  display: block; width: auto; height: auto; border-radius: 0; background: none;
+  color: var(--auburn); font-size: clamp(3rem, 6vw, 5rem);
+}
+.fp__list li:nth-child(even) .fp-row__num { background: none; color: var(--indigo); }
+@media (max-width: 900px) {
+  .fp-row__num { width: auto; height: auto; font-size: 2.6rem; }
+}
