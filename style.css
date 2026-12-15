@@ -980,3 +980,41 @@ a.fp-row:hover { background: rgba(255, 255, 255, .55); box-shadow: inset 4px 0 0
 .fp-row--soon .fp-row__num, .fp-row--soon .fp-row__title { opacity: 1; }
 @media (max-width: 900px) { .fp-row--soon .fp-row__visual { display: grid; aspect-ratio: 3; } }
 .fp__list li:nth-child(n) .fp-row__visual--empty span { color: var(--lavande); opacity: .9; }
+
+/* Fiches (v5) : la couleur est dans la page (bandeau, pastilles, liserés), les cadres photo restent neutres */
+.fp { padding-top: 0; }
+.fp__head {
+  background: var(--auburn); color: var(--lavande);
+  padding: 64px 0 56px; margin-bottom: 48px;
+  border-bottom: 10px solid var(--indigo);
+}
+.fp__head .fp__eyebrow { color: var(--lavande); opacity: .75; }
+.fp__head .fp__title { color: var(--lavande); margin-bottom: 0; }
+.fp__head .fp__title-accent { color: #b9a6e8; }
+.fp__list { border-top: 0; }
+.fp__list li { border-bottom: 1px solid rgba(35, 9, 114, .25); }
+.fp__list li:last-child { border-bottom: 0; }
+.fp-row { position: relative; padding-left: 28px; }
+.fp-row::before {
+  content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 6px; border-radius: 3px;
+  background: var(--auburn);
+}
+.fp__list li:nth-child(even) .fp-row::before { background: var(--indigo); }
+.fp-row__num {
+  display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%;
+  background: var(--auburn); color: var(--lavande); font-size: 3rem;
+}
+.fp__list li:nth-child(even) .fp-row__num { background: var(--indigo); color: var(--lavande); }
+.fp-row__title { color: var(--indigo); }
+.fp__list li:nth-child(even) .fp-row__title { color: var(--auburn); }
+a.fp-row:hover { box-shadow: none; }
+/* cadres « à venir » : neutres, en attente des photos */
+.fp__list li:nth-child(n) .fp-row__visual--empty {
+  background: rgba(255, 255, 255, .35); border: 1.5px dashed rgba(35, 9, 114, .35); box-shadow: none;
+}
+.fp__list li:nth-child(n) .fp-row__visual--empty span { color: var(--indigo); opacity: .35; font-size: 2.4rem; }
+@media (max-width: 900px) {
+  .fp__head { padding: 40px 0 36px; margin-bottom: 28px; }
+  .fp-row__num { width: 64px; height: 64px; font-size: 1.9rem; }
+  .fp-row { padding-left: 20px; }
+}
