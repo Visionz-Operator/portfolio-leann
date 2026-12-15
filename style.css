@@ -954,3 +954,29 @@ a.fp-row:hover .fp-row__cta { background: var(--auburn); color: var(--lavande); 
 .fp-row__visual--empty span { color: var(--auburn); opacity: .35; }
 .fp-row--soon .fp-row__visual { opacity: 1; }
 @media (max-width: 600px) { .fp__title { font-size: 2rem; } }
+
+/* Fiches (v3) : plus de bleu indigo et de bordeaux */
+.fp__title-accent { color: var(--auburn); }
+.fp__eyebrow { color: var(--indigo); }
+.fp__list { border-top: 2px solid var(--auburn); }
+.fp__list li { border-bottom: 1px solid rgba(35, 9, 114, .3); }
+.fp__list li:last-child { border-bottom: 2px solid var(--auburn); }
+.fp__list li:nth-child(even) .fp-row__num { color: var(--indigo); }
+.fp-row__desc { color: var(--auburn); opacity: 1; }
+.fp-row__cta { background: var(--indigo); border-color: var(--indigo); color: var(--white); }
+a.fp-row:hover .fp-row__cta { background: var(--auburn); border-color: var(--auburn); color: var(--lavande); }
+a.fp-row:hover { background: rgba(255, 255, 255, .55); box-shadow: inset 4px 0 0 var(--auburn); }
+.fp-row--soon .fp-row__num, .fp-row--soon .fp-row__title { opacity: .7; }
+.fp-row--soon .fp-row__cta { background: transparent; border: 1.5px dashed var(--auburn); color: var(--auburn); opacity: .8; }
+.fp__list li:nth-child(even) .fp-row__visual--empty { border-color: rgba(35, 9, 114, .45); }
+.fp__list li:nth-child(even) .fp-row__visual--empty span { color: var(--indigo); opacity: .55; }
+.fp__list li:nth-child(odd) .fp-row__visual--empty { border-color: rgba(67, 4, 44, .45); }
+.fp__list li:nth-child(odd) .fp-row__visual--empty span { opacity: .55; }
+/* Fiches (v4) : cartes « à venir » en aplats bleu indigo et bordeaux */
+.fp-row--soon .fp-row__visual--empty { border: 0; box-shadow: 0 16px 34px rgba(35, 9, 114, .22); }
+.fp__list li:nth-child(even) .fp-row__visual--empty { background: var(--indigo); transform: rotate(2deg); }
+.fp__list li:nth-child(odd) .fp-row__visual--empty { background: var(--auburn); transform: rotate(-2deg); }
+.fp__list li .fp-row__visual--empty span { color: var(--lavande); opacity: .9; font-size: 3rem; }
+.fp-row--soon .fp-row__num, .fp-row--soon .fp-row__title { opacity: 1; }
+@media (max-width: 900px) { .fp-row--soon .fp-row__visual { display: grid; aspect-ratio: 3; } }
+.fp__list li:nth-child(n) .fp-row__visual--empty span { color: var(--lavande); opacity: .9; }
